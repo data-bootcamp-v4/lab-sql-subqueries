@@ -5,7 +5,8 @@ SELECT f.title, count(i.inventory_id) As inventory
 FROM inventory as i
 INNER JOIN film as f
 ON i.film_id = f.film_id
-WHERE f.title = "Hunchback Impossible";
+WHERE f.title = "Hunchback Impossible"
+GROUP BY f.title;
 
 
 
@@ -71,7 +72,7 @@ LIMIT 1
  
 
 -- 7. Find the films rented by the most profitable customer in the Sakila database. You can use the customer and payment tables to find the most profitable customer, i.e., the customer who has made the largest sum of payments.
-SELECT CONCAT(c.first_name," ",c.last_name) AS customer, f.title, p.payment_id
+SELECT distinct(f.title),CONCAT(c.first_name," ",c.last_name) AS customer
 FROM film AS f
 INNER JOIN inventory AS i
 ON f.film_id = i.film_id
