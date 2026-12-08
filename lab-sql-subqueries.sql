@@ -61,6 +61,14 @@ WHERE address_id IN (
     )
 );
 
+-- 5b. Customers from Canada (joins)
+SELECT c.first_name, c.last_name, c.email
+FROM customer AS c
+JOIN address AS a  ON c.address_id = a.address_id
+JOIN city    AS ci ON a.city_id    = ci.city_id
+JOIN country AS co ON ci.country_id = co.country_id
+WHERE co.country = 'Canada';
+
 -- 6. Films starred by the most prolific actor
 SELECT title
 FROM film
